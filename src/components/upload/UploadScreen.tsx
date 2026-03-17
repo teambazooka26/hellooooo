@@ -33,7 +33,19 @@ export function UploadScreen({ onUpload, onSample, onBack }: UploadScreenProps) 
       {/* Subtle glow */}
       <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'radial-gradient(ellipse 60% 40% at 60% 30%, rgba(196,114,26,0.06), transparent)', pointerEvents: 'none' }} />
 
-      <div style={{ position: 'relative', zIndex: 1, padding: '48px 5% 80px 8%', maxWidth: 1100, marginLeft: 'auto', marginRight: 0 }}>
+      <style>{`
+        .upload-layout {
+          position: relative; z-index: 1; padding: 48px 5% 80px 8%; max-width: 1100px; margin-left: auto; margin-right: 0;
+        }
+        .sample-docs-grid {
+          display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+        }
+        @media (max-width: 768px) {
+          .upload-layout { padding: 24px 20px 60px; margin: 0 auto; }
+          .sample-docs-grid { grid-template-columns: 1fr; }
+        }
+      `}</style>
+      <div className="upload-layout">
 
         {/* Back */}
         <button onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 10, padding: '8px 18px', color: 'rgba(245,237,224,0.7)', fontSize: 14, fontWeight: 500, cursor: 'pointer', marginBottom: 48, fontFamily: "'DM Sans',sans-serif" }}>
@@ -43,7 +55,7 @@ export function UploadScreen({ onUpload, onSample, onBack }: UploadScreenProps) 
         {/* Title */}
         <div style={{ marginBottom: 40 }}>
           <span style={{ fontSize: 10, letterSpacing: 5, textTransform: 'uppercase', color: '#c4721a', fontWeight: 600, display: 'block', marginBottom: 10 }}>Step 1 of 2</span>
-          <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(36px,5vw,60px)', fontWeight: 700, color: '#f5ede0', letterSpacing: -1, lineHeight: 1.1, marginBottom: 12 }}>Upload Your<br/><span style={{ color: '#c4721a' }}>Discharge Paper</span></h1>
+          <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(32px,5vw,60px)', fontWeight: 700, color: '#f5ede0', letterSpacing: -1, lineHeight: 1.1, marginBottom: 12 }}>Upload Your<br/><span style={{ color: '#c4721a' }}>Discharge Paper</span></h1>
           <p style={{ fontSize: 16, color: 'rgba(245,237,224,0.45)', fontWeight: 300, maxWidth: 480, lineHeight: 1.7 }}>Upload your document and our AI will convert it into a clear, easy-to-follow recovery plan.</p>
         </div>
 
@@ -54,7 +66,7 @@ export function UploadScreen({ onUpload, onSample, onBack }: UploadScreenProps) 
             onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop}
             style={{
               border: `2px dashed ${isDragging ? '#c4721a' : 'rgba(196,114,26,0.3)'}`,
-              borderRadius: 20, padding: '52px 32px', textAlign: 'center', cursor: 'pointer',
+              borderRadius: 20, padding: '52px 20px', textAlign: 'center', cursor: 'pointer',
               background: isDragging ? 'rgba(196,114,26,0.08)' : 'rgba(255,255,255,0.03)',
               transition: 'all 0.25s', marginBottom: 20,
             }}
@@ -95,7 +107,7 @@ export function UploadScreen({ onUpload, onSample, onBack }: UploadScreenProps) 
               <Download size={16} color="rgba(245,237,224,0.4)" />
               <span style={{ fontSize: 13, fontWeight: 700, color: 'rgba(245,237,224,0.6)', letterSpacing: 3, textTransform: 'uppercase' }}>Sample Documents</span>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+            <div className="sample-docs-grid">
               {sampleDocs.map((doc, i) => (
                 <a key={i} href={doc.file} download style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: '14px 16px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 14, textDecoration: 'none', transition: 'all 0.2s' }}
                   onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = doc.accent + '55'; (e.currentTarget as HTMLAnchorElement).style.background = 'rgba(255,255,255,0.06)'; }}

@@ -77,10 +77,34 @@ export function AuthScreen({ onBack, onSuccess }: AuthScreenProps) {
         <ArrowLeft size={15} /> Back
       </button>
 
+      <style>{`
+        .auth-layout {
+          flex: 1; display: flex; align-items: flex-start; gap: 10%;
+          padding: 56px 6% 80px 4%; max-width: 1000px;
+          position: relative; z-index: 1;
+        }
+        .auth-info {
+          flex: 0 0 auto; max-width: 300px; padding-top: 16px;
+        }
+        .auth-form {
+          flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+          border-radius: 24px; padding: 36px 32px; max-width: 480px;
+          position: relative; overflow: hidden; width: 100%; box-sizing: border-box;
+        }
+        @media (max-width: 850px) {
+          .auth-layout {
+            flex-direction: column; gap: 40px; padding: 32px 20px 60px; align-items: center;
+          }
+          .auth-info { max-width: 100%; text-align: center; }
+          .auth-info p { margin-left: auto; margin-right: auto; }
+          .auth-form { padding: 32px 20px; }
+        }
+      `}</style>
+
       {/* Main layout: info on left, form on right */}
-      <div style={{ flex: 1, display: 'flex', alignItems: 'flex-start', gap: '10%', padding: '56px 6% 80px 4%', maxWidth: 1000, position: 'relative', zIndex: 1 }}>
+      <div className="auth-layout">
         {/* Left info panel */}
-        <div style={{ flex: '0 0 auto', maxWidth: 300, paddingTop: 16 }}>
+        <div className="auth-info">
           <span style={{ fontSize: 10, letterSpacing: 5, textTransform: 'uppercase', color: '#c4721a', fontWeight: 600, display: 'block', marginBottom: 14 }}>
             {mode === 'login' ? 'Welcome back' : 'Create account'}
           </span>
@@ -97,7 +121,7 @@ export function AuthScreen({ onBack, onSuccess }: AuthScreenProps) {
         </div>
 
         {/* Form */}
-        <div style={{ flex: 1, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 24, padding: '36px 32px', maxWidth: 480, position: 'relative', overflow: 'hidden' }}>
+        <div className="auth-form">
           <div style={{ position: 'absolute', top: -60, right: -60, width: 180, height: 180, background: 'rgba(196,114,26,0.07)', borderRadius: '50%', filter: 'blur(40px)', pointerEvents: 'none' }} />
 
           <h2 style={{ fontSize: 22, fontWeight: 700, color: '#f5ede0', marginBottom: 28, position: 'relative' }}>

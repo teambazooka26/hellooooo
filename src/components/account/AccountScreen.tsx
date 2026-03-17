@@ -110,10 +110,26 @@ export function AccountScreen({ onLogout, onBack }: AccountScreenProps) {
     <div style={{ minHeight: '100vh', background: 'linear-gradient(135deg,#080c18 0%,#0a1020 60%,#060810 100%)', fontFamily: "'DM Sans',sans-serif", paddingTop: 80 }}>
       <div style={{ position: 'fixed', inset: 0, background: 'radial-gradient(ellipse 60% 40% at 65% 30%, rgba(196,114,26,0.06), transparent)', pointerEvents: 'none' }} />
 
-      <div style={{ position: 'relative', zIndex: 1, padding: '40px 5% 80px', maxWidth: 1100, margin: '0 auto' }}>
+      <style>{`
+        .account-layout { padding: 40px 5% 80px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+        .profile-header { display: flex; flex-direction: row; align-items: center; gap: 32px; }
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; flex: 1; }
+        .folders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 14px; }
+        .folder-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .account-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 44px; }
+        @media (max-width: 768px) {
+          .account-layout { padding: 24px 20px 60px; }
+          .account-top h1 { display: none; }
+          .profile-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+          .profile-grid { grid-template-columns: 1fr; gap: 16px; }
+          .folders-grid { grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); }
+          .folder-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+        }
+      `}</style>
+      <div className="account-layout">
 
         {/* Top bar */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 44 }}>
+        <div className="account-top">
           <button onClick={onBack} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 10, padding: '8px 18px', color: 'rgba(245,237,224,0.7)', fontSize: 14, fontWeight: 500, cursor: 'pointer', fontFamily: "'DM Sans',sans-serif" }}>
             <ArrowLeft size={15} /> Back
           </button>
@@ -126,11 +142,11 @@ export function AccountScreen({ onLogout, onBack }: AccountScreenProps) {
         {/* Profile card */}
         <div style={{ ...cardStyle, marginBottom: 24 }}>
           <span style={{ fontSize: 10, letterSpacing: 4, color: '#c4721a', fontWeight: 600, textTransform: 'uppercase', display: 'block', marginBottom: 20 }}>Profile</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 32 }}>
+          <div className="profile-header">
             <div style={{ width: 80, height: 80, borderRadius: '50%', background: 'rgba(196,114,26,0.15)', border: '2px solid rgba(196,114,26,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <User size={36} color="#c4721a" />
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px 48px', flex: 1 }}>
+            <div className="profile-grid">
               {profileFields.map((f, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                   <div style={{ width: 32, height: 32, borderRadius: 9, background: 'rgba(196,114,26,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{f.icon}</div>
@@ -146,7 +162,7 @@ export function AccountScreen({ onLogout, onBack }: AccountScreenProps) {
 
         {/* Folders section */}
         <div style={cardStyle}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+          <div className="folder-top">
             <span style={{ fontSize: 10, letterSpacing: 4, color: '#c4721a', fontWeight: 600, textTransform: 'uppercase' }}>Medical Folders</span>
             {!openFolderId ? (
               <button onClick={() => setIsCreatingFolder(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '8px 18px', background: 'linear-gradient(90deg,#7a3e0a,#c4721a)', color: '#fff', border: 'none', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: "'DM Sans',sans-serif" }}>
@@ -187,7 +203,7 @@ export function AccountScreen({ onLogout, onBack }: AccountScreenProps) {
                 <p style={{ color: 'rgba(245,237,224,0.2)', fontSize: 13, marginTop: 4 }}>Create a folder to start organizing your medical documents</p>
               </div>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px,1fr))', gap: 14 }}>
+              <div className="folders-grid">
                 {folders.map(folder => (
                   <div key={folder.id} onClick={() => setOpenFolderId(folder.id)} style={{ position: 'relative', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '18px 16px', cursor: 'pointer', transition: 'all 0.2s' }}
                     onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(196,114,26,0.4)'; }}

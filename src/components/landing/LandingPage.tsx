@@ -18,6 +18,7 @@ export function LandingPage({ isLoggedIn, onDemo, onAuth, onUploadDocs, onSummar
   const tgtRef = useRef(0);
   const rafRef = useRef<number>(0);
   const [isLight, setIsLight] = useState(() => document.documentElement.classList.contains('light'));
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   function toggleTheme() {
     const next = !document.documentElement.classList.contains('light');
@@ -214,6 +215,21 @@ export function LandingPage({ isLoggedIn, onDemo, onAuth, onUploadDocs, onSummar
         .ds-tnav-link:hover { color: #f5ede0; background: rgba(128,128,128,0.1); }
         html.light .ds-tnav-link { color: rgba(15,23,42,0.6); }
         html.light .ds-tnav-link:hover { color: #0f172a; }
+        .ds-hamburger {
+          display: none; background: none; border: none; color: #f5ede0; cursor: pointer; padding: 8px; flex-shrink: 0;
+        }
+        html.light .ds-hamburger { color: #0f172a; }
+        .ds-mobile-menu {
+          display: none; position: absolute; top: 76px; left: 0; right: 0;
+          background: rgba(7,10,20,0.98); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          border-bottom: 1px solid rgba(255,255,255,0.08);
+          flex-direction: column; padding: 24px 20px; gap: 12px;
+          z-index: 1000;
+        }
+        html.light .ds-mobile-menu { background: rgba(245,240,232,0.98); border-bottom-color: rgba(0,0,0,0.08); }
+        .ds-mobile-menu.open { display: flex; }
+        .ds-mmenu-item { padding: 14px 18px; font-size: 16px; font-weight: 500; color: #f5ede0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; text-align: left; font-family: 'DM Sans', sans-serif; transition: background 0.2s; }
+        html.light .ds-mmenu-item { color: #0f172a; background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.06); }
         .ds-tnav-login { padding: 10px 22px; font-size: 16px; font-weight: 600; color: #f5ede0; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; cursor: pointer; transition: background 0.2s; font-family: 'DM Sans', sans-serif; }
         .ds-tnav-login:hover { background: rgba(128,128,128,0.15); }
         html.light .ds-tnav-login { color: #0f172a; background: rgba(15,23,42,0.06); border-color: rgba(15,23,42,0.14); }
@@ -248,7 +264,19 @@ export function LandingPage({ isLoggedIn, onDemo, onAuth, onUploadDocs, onSummar
         .ds-tabs-body { flex: 1; background: linear-gradient(160deg,#fafaf7,#f4f0e8); padding: 22px; display: flex; flex-direction: column; overflow: hidden; position: relative; }
         .ds-tabs-body::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(transparent,transparent 28px,rgba(80,60,30,0.035) 28px,rgba(80,60,30,0.035) 29px); pointer-events: none; }
         .ds-tabs-grid { flex: 1; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(2,1fr); gap: 12px; min-height: 0; position: relative; z-index: 1; }
-        @media(max-width:700px){ .ds-tabs-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(3,1fr); } .ds-tnav-links { display: none; } }
+        @media(max-width:900px){
+          .ds-tabs-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(3,1fr); } 
+          .ds-tnav-links { display: none; } 
+          .ds-hamburger { display: block; }
+        }
+        @media(max-width:768px){
+          #ds-topnav { padding: 0 20px; }
+          #ds-brand h1 { font-size: clamp(32px, 8vw, 42px); }
+          .ds-hero-btns { flex-direction: column; width: 100%; padding: 0 20px; }
+          .ds-hero-btns button { width: 100%; }
+          .ds-tabs-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+          .ds-tabs-modal { width: 92vw; height: 92vh; }
+        }
         .ds-tab-card { background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 12px; padding: 15px 14px 13px; display: flex; flex-direction: column; gap: 6px; opacity: 0; transform: translateY(14px); box-shadow: 0 1px 4px rgba(0,0,0,0.05); position: relative; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
         .ds-tab-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); transform: translateY(-2px) !important; }
         .ds-tab-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 12px 12px 0 0; }
@@ -279,6 +307,11 @@ export function LandingPage({ isLoggedIn, onDemo, onAuth, onUploadDocs, onSummar
         .ds-pg-label p { font-size: 15px; color: #64748b; max-width: 420px; line-height: 1.7; font-weight: 300; }
         .ds-pg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
         @media(max-width:900px){.ds-pg-grid{grid-template-columns:repeat(2,1fr);}}
+        @media(max-width:768px){
+          .ds-pg-hero { padding: 60px 24px; }
+          .ds-pg-section { padding: 40px 20px; }
+          .ds-footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+        }
         @media(max-width:560px){.ds-pg-grid{grid-template-columns:1fr;}}
         .ds-pg-card { background: #fff; border: 1px solid rgba(0,0,0,0.07); border-radius: 16px; padding: 28px 22px 24px; position: relative; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.04); transition: box-shadow .25s, transform .25s; }
         .ds-pg-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.1); transform: translateY(-3px); }
@@ -358,6 +391,36 @@ export function LandingPage({ isLoggedIn, onDemo, onAuth, onUploadDocs, onSummar
                   </svg>
                 )}
               </button>
+            </div>
+
+            <button className="ds-hamburger" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ width: 24, height: 24 }}>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            
+            {/* Mobile Menu Overlay */}
+            <div className={`ds-mobile-menu ${isMenuOpen ? 'open' : ''}`}>
+              <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onHome?.(); }}>Home</button>
+              <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onUploadDocs?.(); }}>Upload Documents</button>
+              <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onSummary?.(); }}>Summary</button>
+              <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onAuth?.(); }}>Account</button>
+              {isLoggedIn ? (
+                <>
+                  <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onSos?.(); }} style={{ color: '#ef4444', borderColor: 'rgba(239,68,68,0.2)' }}>
+                    SOS Emergency
+                  </button>
+                  <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onAuth?.(); }} style={{ background: 'linear-gradient(90deg,#7a3e0a,#c4721a)', border: 'none' }}>
+                    Profile
+                  </button>
+                </>
+              ) : (
+                <button className="ds-mmenu-item" onClick={() => { setIsMenuOpen(false); onAuth?.(); }} style={{ background: 'linear-gradient(90deg,#7a3e0a,#c4721a)', border: 'none' }}>
+                  Login / Sign up
+                </button>
+              )}
             </div>
           </nav>
 
